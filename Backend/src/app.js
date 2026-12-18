@@ -35,7 +35,21 @@ app.use(express.static("public"));
 app.use(cookieParser());
 
 // Routes import
+import connectDB from "./db/config.js";
 import userRouter from "./router/user.router.js";
+
+// Ensure MongoDB connection is ready before API routes execute in serverless environments
+app.use("/api", async (req, res, next) => {
+  const conn = await connectDB();
+  if (!conn) {
+    return res.status(503).json({
+      statusCode: 503,
+      success: false,
+      message: "Database connection unavailable. Please check MONGODB_URL and Atlas network access.",
+    });
+  }
+  next();
+});
 
 // Routes declaration
 app.use("/api/v1/users", userRouter);

@@ -55,7 +55,7 @@ const registerUser = asyncHandaler(async (req, resp) => {
     .status(201)
     .json( new ApiError(409, "This mail id already exists"));
   */
-  let avatarLocalPath = req.files?.avatar?.avatar[0]?.path;
+  let avatarLocalPath = req.files?.avatar?.[0]?.path;
   let avatar = "";
   if (avatarLocalPath) avatar = await uploadOnCloudinary(avatarLocalPath); //|| ""
 
@@ -159,7 +159,7 @@ const logoutUser = asyncHandaler(async (req, resp) => {
 });
 
 const currentPasswordChange = asyncHandaler(async (req, resp) => {
-  const { oldPassword, newPassword } = req.bdy;
+  const { oldPassword, newPassword } = req.body;
   const user = await User.findById(req.user?._id); // req.user come from middleware auth.middleware.js ,here we write if user logged in then must be req.user=user
   const isPasswordCorrect = await user.isPasswordCorrect(oldPassword);
 
@@ -170,7 +170,7 @@ const currentPasswordChange = asyncHandaler(async (req, resp) => {
   user.password = newPassword;
   await user.save({ validateBeforeSave: false });
 
-  return resp.status(200).json(200, {}, "password changed successfully");
+  return resp.status(200).json(new ApiResponce(200, {}, "password changed successfully"));
 });
 
 export { registerUser, loginUser, logoutUser, currentPasswordChange };

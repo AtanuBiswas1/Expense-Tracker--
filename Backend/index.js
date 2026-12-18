@@ -4,18 +4,22 @@ import connectDB from "./src/db/config.js";
 
 const PORT = process.env.PORT || 8000;
 
-// Start HTTP server immediately on 0.0.0.0 so cloud providers (Render, Railway, Heroku) pass health checks
-const server = app.listen(PORT, "0.0.0.0", () => {
-  console.log(`⚙️ Server is running and listening on port: ${PORT}`);
-});
-
-// Connect to MongoDB
+// Connect to MongoDB (cached across serverless invocations)
 connectDB()
-  .then(() => {
-    console.log("🚀 Application is fully operational.");
+  .then((conn) => {
+    if (conn) {
+      console.log("🚀 Application is fully operational.");
+    }
   })
   .catch((err) => {
     console.error("❌ MongoDB connection error:", err.message);
   });
 
-export { server };
+// Only bind a TCP port in traditional/local environments, not on Vercel serverless
+if (!process.env.VERCEL) {
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`⚙️ Server is running and listening on port: ${PORT}`);
+  });
+}
+
+export default app;
