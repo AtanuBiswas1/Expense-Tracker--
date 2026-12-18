@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import jwt from "jsonwebtoken"; // jwt use for
-import bcrypt from "bcrypt"; // bcrypt use for to encrypt the password which save in database such that any one can't read the password from database
+import bcrypt from "bcryptjs"; // bcryptjs (pure JS) for serverless compatibility to encrypt passwords
 
 const UserSchema = new mongoose.Schema(
   {
