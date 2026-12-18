@@ -1,4 +1,12 @@
 import "dotenv/config";
+import { createRequire } from "module";
+
+// Node 25+ removed buffer.SlowBuffer; legacy transitive deps (e.g. buffer-equal-constant-time) read SlowBuffer.prototype
+const require = createRequire(import.meta.url);
+const bufferMod = require("buffer");
+if (!bufferMod.SlowBuffer) {
+  bufferMod.SlowBuffer = bufferMod.Buffer;
+}
 
 let cachedApp = null;
 
