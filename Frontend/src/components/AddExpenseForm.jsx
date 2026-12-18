@@ -90,7 +90,6 @@ function AddExpenseForm({ setAddExpense, defaultType = "expense", onAddSuccess }
 
     recognition.onresult = (event) => {
       const transcript = event.results[0][0].transcript;
-      console.log("Speech parsed:", transcript);
       
       let amount = null;
       let merchant = "";
@@ -154,7 +153,6 @@ function AddExpenseForm({ setAddExpense, defaultType = "expense", onAddSuccess }
     };
 
     recognition.onerror = (event) => {
-      console.error("Speech Recognition Error:", event.error);
       if (event.error === "not-allowed") {
         addToast("Microphone access denied. Please enable mic permissions.", "error");
       } else {

@@ -44,10 +44,8 @@
 //         selectedmonth,
 //         selctedYear
 //       );
-//       //console.log("responce of expenses:",response)
 //       dispatch(ExpensesAPIData(response?.data?.Expenses));
-//     } catch (error) {
-//       console.error("Error fetching expenses data:", error);
+//     } catch {
 //     } finally {
 //       setLoading(false);
 //     }
@@ -63,10 +61,8 @@
 //           selectedmonth,
 //           selctedYear
 //         );
-//         //console.log("responce of incomes:",response)
 //         dispatch(IncomeAPIData(response?.data?.Income));
-//       } catch (error) {
-//         console.error("Error fetching income data:", error);
+//       } catch {
 //       } finally {
 //         setLoading(false);
 //       }
@@ -265,8 +261,7 @@ function List() {
       if (response?.message && (response.data === " " || !response.data?.Expenses)) {
         addToast(response.message, "warning");
       }
-    } catch (error) {
-      console.error("Error fetching expenses data:", error);
+    } catch {
     } finally {
       setLoading(false);
     }
@@ -280,8 +275,7 @@ function List() {
       if (response?.message && (response.data === " " || !response.data?.Income)) {
         addToast(response.message, "warning");
       }
-    } catch (error) {
-      console.error("Error fetching income data:", error);
+    } catch {
     } finally {
       setLoading(false);
     }

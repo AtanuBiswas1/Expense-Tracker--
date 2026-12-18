@@ -25,8 +25,7 @@ function IncomeView() {
         if (res && res.data?.Income) {
           dbIncomes = res.data.Income;
         }
-      } catch (e) {
-        console.error(e);
+      } catch {
       }
       
       const normalizedIncomes = [...dbIncomes, ...offlineIncomes].map(i => ({

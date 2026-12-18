@@ -36,8 +36,7 @@ function SavingsGoalsView() {
         if (res && res.data?.goals) {
           dbGoals = res.data.goals;
         }
-      } catch (e) {
-        console.error(e);
+      } catch {
       }
 
       const combined = [...dbGoals, ...offlineGoals];
@@ -135,8 +134,7 @@ function SavingsGoalsView() {
         loadGoals();
         window.dispatchEvent(new CustomEvent("local-data-update"));
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
       const offlineGoals = JSON.parse(localStorage.getItem("offline_goals") || "[]");
       offlineGoals.push({
         id: `offline-goal-${Date.now()}`,
@@ -218,8 +216,7 @@ function SavingsGoalsView() {
         loadGoals();
         window.dispatchEvent(new CustomEvent("local-data-update"));
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
       const offlineGoals = JSON.parse(localStorage.getItem("offline_goals") || "[]");
       let localGoal = offlineGoals.find(g => g.id === goalId);
       if (!localGoal) {
@@ -273,8 +270,7 @@ function SavingsGoalsView() {
         loadGoals();
         window.dispatchEvent(new CustomEvent("local-data-update"));
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
       const offlineGoals = JSON.parse(localStorage.getItem("offline_goals") || "[]");
       const filtered = offlineGoals.filter(g => g.id !== goalId);
       localStorage.setItem("offline_goals", JSON.stringify(filtered));

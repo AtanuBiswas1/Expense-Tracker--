@@ -43,8 +43,7 @@ async function signupFunction(userGivenDataForSignup, setResponceData) {
     });
     responce = await responce.json();
     setResponceData(responce);
-  } catch (error) {
-    console.log(error);
+  } catch {
   }
 }
 
@@ -61,11 +60,9 @@ async function loginFunction(userGivenDataForLogin, setLoginMessage) {
 
     const responceAfterLogin = await responce.json();
     setLoginMessage(responceAfterLogin.message);
-    console.log("responceAfterLogin   ====>", responceAfterLogin);
 
     if (responceAfterLogin.success) {
       const accessToken = responceAfterLogin.data.accessToken;
-      console.log("accessToken", accessToken);
       // Set cookie for 24 hours
       const expiryDate = new Date();
       expiryDate.setTime(expiryDate.getTime() + 24 * 60 * 60 * 1000); // 24 hours in milliseconds
@@ -79,8 +76,7 @@ async function loginFunction(userGivenDataForLogin, setLoginMessage) {
         JSON.stringify(responceAfterLogin)
       );
     }
-  } catch (error) {
-    console.log("Login Error  ", error);
+  } catch {
   }
 }
 
@@ -118,13 +114,11 @@ async function ExpenceApiCall(date = "", month = "", year = "") {
       },
     });
     const responceAfterLogin = await responce.json();
-    //console.log("line no 72",responceAfterLogin);
     if (responceAfterLogin && responceAfterLogin.success) {
       apiCache.expenses[cacheKey] = responceAfterLogin;
     }
     return responceAfterLogin;
   } catch (error) {
-    console.log("Login Error  ", error);
     return error;
   }
 }
@@ -163,13 +157,11 @@ async function IncomeApiCall(date = "", month = "", year = "") {
       },
     });
     const responceAfterLogin = await responce.json();
-    //console.log("line no 72",responceAfterLogin);
     if (responceAfterLogin && responceAfterLogin.success) {
       apiCache.incomes[cacheKey] = responceAfterLogin;
     }
     return responceAfterLogin;
   } catch (error) {
-    console.log("Login Error  ", error);
     return error;
   }
 }
@@ -197,7 +189,6 @@ async function aiAnalyzeApiCall(question = "") {
     const responseData = await response.json();
     return responseData;
   } catch (error) {
-    console.error("AI API Error:", error);
     return error;
   }
 }
@@ -222,7 +213,6 @@ async function addBudgetLimitApiCall(category, limit) {
     });
     return await response.json();
   } catch (error) {
-    console.error(error);
     return error;
   }
 }
@@ -254,7 +244,6 @@ async function fetchBudgetLimitsApiCall() {
     }
     return data;
   } catch (error) {
-    console.error(error);
     return error;
   }
 }
@@ -279,7 +268,6 @@ async function addSavingsGoalApiCall(title, targetAmount, currentAmount, categor
     });
     return await response.json();
   } catch (error) {
-    console.error(error);
     return error;
   }
 }
@@ -304,7 +292,6 @@ async function contributeSavingsGoalApiCall(goalId, amount) {
     });
     return await response.json();
   } catch (error) {
-    console.error(error);
     return error;
   }
 }
@@ -336,7 +323,6 @@ async function fetchSavingsGoalsApiCall() {
     }
     return data;
   } catch (error) {
-    console.error(error);
     return error;
   }
 }
@@ -361,7 +347,6 @@ async function deleteSavingsGoalApiCall(goalId) {
     });
     return await response.json();
   } catch (error) {
-    console.error(error);
     return error;
   }
 }

@@ -37,8 +37,7 @@ function AiAnalyzerView() {
       if (expRes && expRes.data?.Expenses) {
         dbExpenses = expRes.data.Expenses;
       }
-    } catch (e) {
-      console.error("Failed to fetch expenses", e);
+    } catch {
     }
     
     try {
@@ -46,8 +45,7 @@ function AiAnalyzerView() {
       if (incRes && incRes.data?.Income) {
         dbIncomes = incRes.data.Income;
       }
-    } catch (e) {
-      console.error("Failed to fetch incomes", e);
+    } catch {
     }
 
     const normalizedExpenses = dbExpenses.map(e => ({
@@ -103,8 +101,7 @@ function AiAnalyzerView() {
           savingsAlert: res.data.savingsAlert || ""
         });
       }
-    } catch (e) {
-      console.error("AI diagnostics fetch failed", e);
+    } catch {
     }
   };
 
@@ -155,8 +152,7 @@ function AiAnalyzerView() {
         reply = `Hi! I received your query, but could not get a direct reply from the server. Based on local logs, you have spent a total of ${currencySymbol}${totalExpense.toLocaleString()} this cycle.`;
       }
       setMessages(prev => [...prev, { sender: "ai", text: reply }]);
-    } catch (error) {
-      console.error(error);
+    } catch {
       setMessages(prev => [...prev, { sender: "ai", text: "Apologies, I encountered a connection error communicating with the financial analyzer." }]);
     } finally {
       setIsTyping(false);

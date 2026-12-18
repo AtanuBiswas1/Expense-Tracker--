@@ -11,8 +11,6 @@ function Moneyshowsection() {
   const { TotalIncome, TotalExpense } = useSelector(
     (state) => state.ExpensesANDIncomeAPICallData
   );
-  
-  console.log("Moneyshowsection-->",TotalIncome, TotalExpense);
 
   const ClickAddIncomeBtn = () => {
     setAddIncome(true);

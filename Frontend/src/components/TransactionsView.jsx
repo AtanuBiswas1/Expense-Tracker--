@@ -65,8 +65,7 @@ function TransactionsView({ defaultFilterType = "all" }) {
         if (expRes && expRes.data?.Expenses) {
           dbExpenses = expRes.data.Expenses;
         }
-      } catch (e) {
-        console.error("Failed to fetch expenses from backend", e);
+      } catch {
       }
       
       try {
@@ -74,8 +73,7 @@ function TransactionsView({ defaultFilterType = "all" }) {
         if (incRes && incRes.data?.Income) {
           dbIncomes = incRes.data.Income;
         }
-      } catch (e) {
-        console.error("Failed to fetch incomes from backend", e);
+      } catch {
       }
 
       const normalizedExpenses = [...dbExpenses, ...offlineExpenses].map(e => ({

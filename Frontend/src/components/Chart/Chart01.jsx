@@ -25,8 +25,7 @@ function Chart() {
         dispatch(setTotalExpense(response.message.TotalExpence || 0));
       }
       setRawExpenses(ExpensesData);
-    } catch (error) {
-      console.error("Error fetching expenses for chart:", error);
+    } catch {
     }
   };
 
@@ -38,8 +37,7 @@ function Chart() {
         dispatch(setTotalIncome(response?.message?.TotalIncome || 0));
       }
       setRawIncomes(IncomesData);
-    } catch (error) {
-      console.error("Error fetching income for chart:", error);
+    } catch {
     }
   };
 
@@ -103,8 +101,7 @@ function Chart() {
             const d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, 1);
             displayLabel = format(d, "MMM yyyy");
           }
-        } catch (e) {
-          console.error("Error formatting date label:", e);
+        } catch {
         }
 
         return {

@@ -51,8 +51,7 @@ function Header() {
         headers: { "Content-Type": "application/json" },
       });
       dispatch(logout());
-    } catch (error) {
-      console.log("Server Error", error);
+    } catch {
     }
   };
 

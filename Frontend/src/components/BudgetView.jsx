@@ -27,8 +27,7 @@ function BudgetView() {
         if (expRes && expRes.data?.Expenses) {
           dbExpenses = expRes.data.Expenses;
         }
-      } catch (e) {
-        console.error("Failed to fetch expenses", e);
+      } catch {
       }
       
       try {
@@ -36,8 +35,7 @@ function BudgetView() {
         if (limitRes && limitRes.data?.limits) {
           dbLimits = limitRes.data.limits;
         }
-      } catch (e) {
-        console.error("Failed to fetch limits", e);
+      } catch {
       }
 
       const normalizedExpenses = [...dbExpenses, ...offlineExpenses].map(e => ({
@@ -107,8 +105,7 @@ function BudgetView() {
       } else {
         addToast(res.message || "Failed to save budget limit", "warning");
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
       addToast("Failed to save budget limit", "error");
     }
   };

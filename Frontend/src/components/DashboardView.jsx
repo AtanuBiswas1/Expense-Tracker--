@@ -101,8 +101,7 @@ function DashboardView({ searchFilter = "" }) {
         if (expRes && expRes.data?.Expenses) {
           dbExpenses = expRes.data.Expenses;
         }
-      } catch (e) {
-        console.error("Failed to fetch expenses from backend", e);
+      } catch {
       }
 
       try {
@@ -110,8 +109,7 @@ function DashboardView({ searchFilter = "" }) {
         if (incRes && incRes.data?.Income) {
           dbIncomes = incRes.data.Income;
         }
-      } catch (e) {
-        console.error("Failed to fetch incomes from backend", e);
+      } catch {
       }
 
       try {
@@ -119,8 +117,7 @@ function DashboardView({ searchFilter = "" }) {
         if (limitRes && limitRes.data?.limits) {
           dbLimits = limitRes.data.limits;
         }
-      } catch (e) {
-        console.error("Failed to fetch limits from backend", e);
+      } catch {
       }
 
       const limitSum = dbLimits.reduce((sum, l) => sum + l.limit, 0) || 80000;

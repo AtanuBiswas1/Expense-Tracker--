@@ -21,8 +21,7 @@ function AiAdvisor() {
       if (response && response.data) {
         setData(response.data);
       }
-    } catch (err) {
-      console.error("Failed to load AI Analysis:", err);
+    } catch {
     } finally {
       setLoading(false);
     }
@@ -55,8 +54,7 @@ function AiAdvisor() {
           { sender: "ai", text: "I ran into a problem analyzing that. Please try again in a moment!" },
         ]);
       }
-    } catch (error) {
-      console.error("Chat error:", error);
+    } catch {
       setMessages((prev) => [
         ...prev,
         { sender: "ai", text: "Sorry, I'm having trouble connecting right now." },

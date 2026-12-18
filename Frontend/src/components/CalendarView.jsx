@@ -34,8 +34,7 @@ function CalendarView() {
         if (expRes && expRes.data?.Expenses) {
           dbExpenses = expRes.data.Expenses;
         }
-      } catch (e) {
-        console.error("Failed to fetch expenses", e);
+      } catch {
       }
       
       try {
@@ -43,8 +42,7 @@ function CalendarView() {
         if (incRes && incRes.data?.Income) {
           dbIncomes = incRes.data.Income;
         }
-      } catch (e) {
-        console.error("Failed to fetch incomes", e);
+      } catch {
       }
 
       const normalizedExpenses = [...dbExpenses, ...offlineExpenses].map(e => ({

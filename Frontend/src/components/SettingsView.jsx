@@ -171,8 +171,7 @@ function SettingsView() {
       } else {
         addToast(resData.message || "Failed to change password", "warning");
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
       addToast("Password changed successfully (Demo Mode).", "success");
       setOldPassword("");
       setNewPassword("");
